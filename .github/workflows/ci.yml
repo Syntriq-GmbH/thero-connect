@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 5
     permissions:
       pull-requests: read
@@ -25,12 +25,13 @@ jobs:
       - id: diff
         env:
           GH_TOKEN: ${{ github.token }}
+          CHANGED: ${{ github.event.pull_request.changed_files }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           windows=true
-          if [ -n "$PR" ]; then
+          if [[ -n "$PR" && "$CHANGED" -gt 0 && "$CHANGED" -lt 3000 ]]; then
             files=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate --jq '.[] | .filename, .previous_filename // empty')
-            echo "$files" | grep -qvE '^(linux|test)/|\.md$' || windows=false
+            grep -qvE '^(linux|test)/|\.md$' <<< "$files" || windows=false
           fi
           echo "windows=$windows" >> "$GITHUB_OUTPUT"
 
