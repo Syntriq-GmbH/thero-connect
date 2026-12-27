@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      go:
+        update-types: [minor, patch]
+        exclude-patterns:
+          - github.com/hirochachacha/go-smb2/v2
+          - github.com/oiweiwei/go-msrpc
+          - github.com/oiweiwei/go-smb2.fork
