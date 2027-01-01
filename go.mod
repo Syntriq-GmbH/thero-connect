@@ -8,7 +8,7 @@ require (
 	github.com/coder/websocket v1.8.17
 	github.com/go-asn1-ber/asn1-ber v1.5.8
 	github.com/go-ldap/ldap/v3 v3.4.15
-	github.com/hirochachacha/go-smb2/v2 v2.0.0-20261011164520-7f69f6587832
+	github.com/hirochachacha/go-smb2/v2 v2.0.0-beta.1
 	github.com/oiweiwei/go-msrpc v1.6.7
 	github.com/oiweiwei/gokrb5.fork/v9 v9.0.10
 	go.yaml.in/yaml/v3 v3.0.6
